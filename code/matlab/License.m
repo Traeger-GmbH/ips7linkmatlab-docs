@@ -5,13 +5,7 @@
 % evaluation.
 
 % DOC
-try
-    % Replace the placeholder with your license key.
-    SimaticMatLabToolbox.LicenseKey('<insert your license key here>');
-catch ex
-    % An invalid license key raises an error; the toolbox continues as an evaluation.
-    fprintf('The license key is not valid: %s\n', char(ex.ExceptionObject.Message));
-end
+SimaticMatLabToolbox.LicenseKey('<insert your license code here>');
 
 % DOC
 fprintf('Evaluation: %d\n', SimaticMatLabToolbox.IsEvaluation());

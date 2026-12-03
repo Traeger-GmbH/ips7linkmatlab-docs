@@ -49,3 +49,35 @@ if connection.State == PlcDeviceConnectionState.Connected
 end
 
 connection.Close();
+
+% Two devices for the same PLC; for several PLCs, list their addresses.
+addresses = {'192.168.0.80', '192.168.0.80'};
+
+% DOC
+devices = cell(size(addresses));
+connections = cell(size(addresses));
+
+for i = 1:numel(addresses)
+    devices{i} = SimaticDevice(IPDeviceEndPoint(addresses{i}), SimaticDeviceType.S7300_400);
+    connections{i} = devices{i}.CreateConnection();
+    connections{i}.Open();
+
+    value = connections{i}.ReadByte('MB 0');
+    fprintf('PLC %d: MB 0 = %d\n', i, value);
+end
+
+for i = 1:numel(connections)
+    connections{i}.Close();
+end
+
+fprintf('MB 0 = %d\n', readFlagByte('192.168.0.80'));
+
+% DOC
+function value = readFlagByte(address)
+device = SimaticDevice(IPDeviceEndPoint(address), SimaticDeviceType.S7300_400);
+connection = device.CreateConnection();
+closeConnection = onCleanup(@() connection.Close());
+
+connection.Open();
+value = connection.ReadByte('MB 0');
+end
