@@ -28,8 +28,11 @@ catch ex
         disp('The license is not valid, see SimaticMatLabToolbox.');
     elseif isa(ex.ExceptionObject, 'System.ArgumentException')
         fprintf('Invalid argument: %s\n', char(ex.ExceptionObject.Message));
+    elseif isa(ex.ExceptionObject, 'IPS7Lnk.Advanced.PlcException')
+        fprintf('Access to the PLC failed (%s): %s\n', char(ex.ExceptionObject.Code), ...
+            char(ex.ExceptionObject.Message));
     else
-        fprintf('Access to the PLC failed: %s\n', char(ex.ExceptionObject.Message));
+        rethrow(ex);
     end
 end
 
